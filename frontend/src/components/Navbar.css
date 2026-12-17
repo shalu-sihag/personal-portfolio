@@ -1,0 +1,516 @@
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  position: fixed;
+
+  top: 16px;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+
+  padding: 0 24px;
+}
+
+.navbar-inner {
+  width: min(1180px, 100%);
+
+  height: 68px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 14px 0 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(18, 18, 32, 0.94),
+      rgba(12, 12, 25, 0.90)
+    );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 12px 45px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* Colorful top glow */
+
+.navbar-inner::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 8%;
+
+  width: 84%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #818cf8,
+      #c084fc,
+      #22d3ee,
+      transparent
+    );
+
+  opacity: 0.75;
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.navbar-logo {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  color: #f4f4f5;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  letter-spacing: -1px;
+}
+
+.logo-bracket {
+  color: #818cf8;
+
+  font-size: 14px;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navbar-logo:hover .logo-bracket:first-child {
+  color: #22d3ee;
+
+  transform: translateX(-2px);
+}
+
+.navbar-logo:hover .logo-bracket:last-child {
+  color: #c084fc;
+
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
+.desktop-nav {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  margin: 0 auto;
+}
+
+.desktop-nav a {
+  position: relative;
+
+  padding: 11px 15px;
+
+  border-radius: 9px;
+
+  color: #a1a1b2;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.1px;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.desktop-nav a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 5px;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      90deg,
+      #818cf8,
+      #c084fc
+    );
+
+  transition: width 0.25s ease;
+}
+
+.desktop-nav a:hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.10),
+      rgba(192, 132, 252, 0.07)
+    );
+
+  transform: translateY(-1px);
+}
+
+.desktop-nav a:hover::after {
+  width: 20px;
+}
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.navbar-cta {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 11px 17px;
+
+  border: 1px solid rgba(129, 140, 248, 0.28);
+
+  border-radius: 10px;
+
+  color: #ddd6fe;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.16),
+      rgba(168, 85, 247, 0.12)
+    );
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.navbar-cta span {
+  font-size: 15px;
+
+  transition: transform 0.25s ease;
+}
+
+.navbar-cta:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(167, 139, 250, 0.55);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.23),
+      rgba(168, 85, 247, 0.18)
+    );
+
+  box-shadow:
+    0 8px 25px rgba(99, 102, 241, 0.15);
+}
+
+.navbar-cta:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================
+   MOBILE BUTTON
+========================================================= */
+
+.mobile-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  margin-left: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  border-radius: 10px;
+
+  color: #c4b5fd;
+
+  background:
+    rgba(99, 102, 241, 0.08);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mobile-menu-button:hover {
+  border-color: rgba(129, 140, 248, 0.35);
+
+  background:
+    rgba(99, 102, 241, 0.16);
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+
+.mobile-nav {
+  width: min(1180px, 100%);
+
+  margin: 10px auto 0;
+
+  padding: 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 17, 30, 0.97),
+      rgba(11, 11, 22, 0.97)
+    );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-nav a {
+  display: block;
+
+  padding: 14px 15px;
+
+  border-radius: 10px;
+
+  color: #a1a1b2;
+
+  font-size: 13px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.mobile-nav a:hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.12),
+      rgba(192, 132, 252, 0.06)
+    );
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-inner {
+    padding-left: 19px;
+  }
+
+  .desktop-nav {
+    gap: 0;
+  }
+
+  .desktop-nav a {
+    padding: 10px 10px;
+
+    font-size: 11px;
+  }
+
+  .navbar-cta {
+    padding: 10px 13px;
+
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+  .navbar {
+    top: 10px;
+
+    padding: 0 12px;
+  }
+
+  .navbar-inner {
+    height: 60px;
+
+    padding: 0 10px 0 17px;
+
+    border-radius: 15px;
+  }
+
+  .desktop-nav,
+  .navbar-cta {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .navbar-logo {
+    font-size: 18px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0 8px;
+  }
+
+  .navbar-inner {
+    height: 56px;
+
+    padding-left: 14px;
+  }
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+
+  color: #f8fafc;
+
+  transition: transform 0.25s ease;
+}
+
+.brand-name {
+  color: #f8fafc;
+}
+
+.brand-dot {
+  margin-left: 2px;
+  color: #8b5cf6;
+}
+
+.brand-surname {
+  margin-left: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #22d3ee
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+
+  color: #f8fafc;
+
+  transition: transform 0.25s ease;
+}
+
+.brand-name {
+  color: #f8fafc;
+}
+
+.brand-dot {
+  margin-left: 2px;
+  color: #8b5cf6;
+}
+
+.brand-surname {
+  margin-left: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #22d3ee
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+}

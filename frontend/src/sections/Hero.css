@@ -1,0 +1,747 @@
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 82px);
+
+  display: flex;
+  align-items: center;
+
+  padding: 70px 0 75px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 55%,
+    transparent 100%
+  );
+
+  opacity: 0.45;
+}
+
+.hero-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  pointer-events: none;
+}
+
+.hero-glow-one {
+  width: 600px;
+  height: 600px;
+
+  top: -300px;
+  left: 5%;
+
+  background: rgba(99, 102, 241, 0.14);
+}
+
+.hero-glow-two {
+  width: 500px;
+  height: 500px;
+
+  right: -180px;
+  bottom: -250px;
+
+  background: rgba(168, 85, 247, 0.12);
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+
+  width: min(1200px, 92%);
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.65fr);
+
+  gap: 80px;
+
+  align-items: center;
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.hero-main {
+  max-width: 780px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  color: #a5b4fc;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+}
+
+.eyebrow-line {
+  width: 45px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #c084fc
+  );
+}
+
+.eyebrow-dot {
+  color: #6366f1;
+  font-size: 18px;
+}
+
+.eyebrow-line {
+  width: 38px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #c084fc
+  );
+}
+
+.eyebrow-dot {
+  color: #50506a;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.hero-heading {
+  margin: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(3.6rem, 6.2vw, 6.2rem);
+
+  line-height: 0.98;
+
+  font-weight: 600;
+
+  letter-spacing: -4px;
+
+  color: #f8fafc;
+}
+
+.hero-heading span {
+  display: block;
+
+  background: linear-gradient(
+    90deg,
+    #818cf8 0%,
+    #b47cf5 48%,
+    #22d3ee 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.hero-description {
+  max-width: 700px;
+
+  margin-top: 30px;
+
+  color: #a6a6ba;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+.hero-description strong {
+  color: #f0f0f6;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   TECHNOLOGY LINE
+========================================= */
+
+.hero-tech-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 22px;
+
+  color: #85859d;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  letter-spacing: 0.3px;
+}
+
+.hero-tech-line i {
+  color: #45455d;
+
+  font-style: normal;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 35px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+  padding: 15px 22px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* PRIMARY */
+
+.hero-primary-btn {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1,
+      #8b5cf6
+    );
+
+  box-shadow:
+    0 12px 35px rgba(99, 102, 241, 0.22);
+}
+
+.hero-primary-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 40px rgba(99, 102, 241, 0.32);
+}
+
+
+/* SECONDARY */
+
+.hero-secondary-btn {
+  color: #c7c7d5;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hero-secondary-btn:hover {
+  transform: translateY(-3px);
+
+  color: #ffffff;
+
+  border-color: rgba(129, 140, 248, 0.4);
+
+  background: rgba(99, 102, 241, 0.08);
+}
+
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.hero-profile-card {
+  position: relative;
+
+  padding: 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(99, 102, 241, 0.11),
+      rgba(168, 85, 247, 0.06) 50%,
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  overflow: hidden;
+}
+
+.hero-profile-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  top: -130px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: rgba(129, 140, 248, 0.18);
+
+  filter: blur(45px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.profile-card-top {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+}
+
+.profile-avatar {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1,
+      #a855f7
+    );
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow:
+    0 10px 30px rgba(99, 102, 241, 0.25);
+}
+
+.profile-card-top p {
+  color: #f0f0f6;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+.profile-card-top span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #7d7d93;
+
+  font-size: 12px;
+}
+
+.profile-spark {
+  margin-left: auto;
+
+  color: #c084fc;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.profile-card-line {
+  height: 1px;
+
+  margin: 26px 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.09),
+      transparent
+    );
+}
+
+
+/* =========================================
+   STATS
+========================================= */
+
+.profile-stats {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px;
+}
+
+.profile-stat strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 34px;
+  font-weight: 600;
+
+  letter-spacing: -1px;
+}
+
+.profile-stat span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #74748a;
+
+  font-size: 11px;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =========================================
+   CURRENT STACK
+========================================= */
+
+.profile-stack {
+  position: relative;
+  z-index: 2;
+}
+
+.profile-stack > p {
+  margin-bottom: 13px;
+
+  color: #73738a;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+.stack-items {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.stack-item {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 8px;
+
+  color: #a0a0b2;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  font-size: 11px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.stack-item:hover {
+  transform: translateY(-2px);
+
+  color: #d6d6e2;
+
+  border-color: rgba(129, 140, 248, 0.25);
+}
+
+.stack-item svg {
+  color: #818cf8;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.profile-card-footer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 25px;
+
+  color: #818194;
+
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #34d399;
+
+  box-shadow:
+    0 0 10px rgba(52, 211, 153, 0.55);
+}
+
+
+/* =========================================
+   BOTTOM LINE
+========================================= */
+
+.hero-bottom {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+  bottom: 22px;
+
+  transform: translateX(-50%);
+
+  width: min(1200px, 92%);
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  color: #55556c;
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+}
+
+.hero-bottom-line {
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(129, 140, 248, 0.18)
+    );
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .hero {
+    padding: 60px 0 80px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .hero-profile-card {
+    max-width: 520px;
+  }
+
+  .hero-bottom {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .hero {
+    min-height: auto;
+
+    padding: 55px 0 70px;
+  }
+
+  .hero-container {
+    width: 90%;
+
+    gap: 40px;
+  }
+
+  .hero-eyebrow {
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .eyebrow-line {
+    width: 24px;
+  }
+
+  .hero-heading {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+
+    line-height: 0.97;
+
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    margin-top: 23px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+  .hero-tech-line {
+    font-size: 9px;
+
+    gap: 6px;
+
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    margin-top: 28px;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    width: 100%;
+  }
+
+  .hero-profile-card {
+    padding: 22px;
+  }
+
+  .profile-stat strong {
+    font-size: 26px;
+  }
+}

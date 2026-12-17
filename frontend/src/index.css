@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+
+  color: #f8fafc;
+  background: #080812;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(99, 102, 241, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(168, 85, 247, 0.10),
+      transparent 25%
+    ),
+    #080812;
+
+  color: #f8fafc;
+
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   COMMON SECTION STYLING
+========================================= */
+
+.section-container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+.section-heading {
+  margin-bottom: 55px;
+}
+
+.section-label {
+  margin-bottom: 14px;
+
+  color: #818cf8;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+
+  font-family: 'Space Grotesk', sans-serif;
+
+  font-size: clamp(3rem, 5.5vw, 5.2rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -2.5px;
+
+  color: #ffffff;
+}
+
+.section-title span {
+  display: block;
+
+  margin-top: 7px;
+
+  background: linear-gradient(
+    90deg,
+    #818cf8,
+    #c084fc,
+    #22d3ee
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080812;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272744;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .section-container {
+    width: 90%;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: 3rem;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+
+}
+
+/* =========================================
+   MAIN CONTENT / NAVBAR OFFSET
+========================================= */
+
+main {
+  padding-top: 82px;
+}
+
+section {
+  scroll-margin-top: 95px;
+}
+
+/* =========================================
+   NAVBAR OFFSET
+========================================= */
+
+main {
+  padding-top: 82px;
+}
+
+section {
+  scroll-margin-top: 100px;
+}

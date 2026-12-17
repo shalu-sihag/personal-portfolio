@@ -1,0 +1,588 @@
+.skills-section {
+  position: relative;
+
+  padding: 85px 0;
+}
+
+/* =========================================================
+   SKILLS VISUAL
+========================================================= */
+
+.skills-visual {
+  position: relative;
+
+  width: min(950px, 100%);
+  height: 650px;
+
+  margin: 30px auto 0;
+
+  overflow: visible;
+}
+
+/* =========================================================
+   CENTER
+========================================================= */
+
+.skills-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 190px;
+  height: 190px;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(139, 92, 246, 0.22),
+      rgba(79, 70, 229, 0.08) 55%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 80px rgba(139, 92, 246, 0.16),
+    0 0 140px rgba(59, 130, 246, 0.05);
+
+  z-index: 3;
+}
+
+.skills-center-ring {
+  position: absolute;
+
+  inset: 0;
+
+  border: 1px solid rgba(139, 92, 246, 0.38);
+
+  border-radius: 50%;
+
+  animation: centerPulse 4s ease-in-out infinite;
+}
+
+.skills-center-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.skills-center-content span {
+  color: #a78bfa;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+.skills-center-content strong {
+  margin: 5px 0;
+
+  color: #f4f4f5;
+
+  font-size: 28px;
+  font-weight: 600;
+
+  letter-spacing: -1px;
+}
+
+.skills-center-content small {
+  color: #71717a;
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.skills-orbit {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border: 1px dashed rgba(139, 92, 246, 0.14);
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 390px;
+  height: 390px;
+}
+
+.orbit-two {
+  width: 570px;
+  height: 570px;
+}
+
+/* =========================================================
+   SKILL BUBBLES
+========================================================= */
+
+.skill-bubble {
+  position: absolute;
+
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  border: 1px solid;
+
+  border-radius: 50%;
+
+  backdrop-filter: blur(12px);
+
+  cursor: default;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    filter 0.35s ease;
+}
+
+/*
+   Hover effect
+
+   The bubble becomes slightly larger,
+   moves upward and becomes brighter.
+*/
+
+.skill-bubble:hover {
+  transform: scale(1.14) translateY(-6px);
+
+  z-index: 20;
+
+  filter: brightness(1.18);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.28),
+    0 0 35px currentColor;
+}
+
+/* Keep centered bubbles centered while hovering */
+
+.bubble-1:hover,
+.bubble-6:hover {
+  transform: translateX(-50%) scale(1.14) translateY(-6px);
+}
+
+/* Skill text */
+
+.skill-bubble span {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+.skill-bubble small {
+  opacity: 0.65;
+
+  font-size: 7px;
+
+  letter-spacing: 0.5px;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.skill-bubble:hover span {
+  transform: scale(1.06);
+}
+
+.skill-bubble:hover small {
+  opacity: 0.9;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   BUBBLE SIZES
+========================================================= */
+
+.skill-large {
+  width: 105px;
+  height: 105px;
+}
+
+.skill-medium {
+  width: 86px;
+  height: 86px;
+}
+
+.skill-small {
+  width: 70px;
+  height: 70px;
+}
+
+/* =========================================================
+   SKILL COLORS
+========================================================= */
+
+.skill-purple {
+  color: #c4b5fd;
+
+  border-color: rgba(167, 139, 250, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(167, 139, 250, 0.17),
+      rgba(139, 92, 246, 0.08)
+    );
+
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.12);
+}
+
+.skill-blue {
+  color: #93c5fd;
+
+  border-color: rgba(96, 165, 250, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(96, 165, 250, 0.16),
+      rgba(59, 130, 246, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(59, 130, 246, 0.11);
+}
+
+.skill-cyan {
+  color: #67e8f9;
+
+  border-color: rgba(34, 211, 238, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(34, 211, 238, 0.16),
+      rgba(6, 182, 212, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(6, 182, 212, 0.12);
+}
+
+.skill-green,
+.skill-emerald {
+  color: #86efac;
+
+  border-color: rgba(74, 222, 128, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(74, 222, 128, 0.15),
+      rgba(34, 197, 94, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(34, 197, 94, 0.10);
+}
+
+.skill-pink {
+  color: #f0abfc;
+
+  border-color: rgba(232, 121, 249, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(232, 121, 249, 0.15),
+      rgba(217, 70, 239, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(217, 70, 239, 0.10);
+}
+
+.skill-orange {
+  color: #fdba74;
+
+  border-color: rgba(251, 146, 60, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(251, 146, 60, 0.15),
+      rgba(249, 115, 22, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(249, 115, 22, 0.10);
+}
+
+.skill-red {
+  color: #fca5a5;
+
+  border-color: rgba(248, 113, 113, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(248, 113, 113, 0.15),
+      rgba(239, 68, 68, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(239, 68, 68, 0.10);
+}
+
+.skill-yellow {
+  color: #fde68a;
+
+  border-color: rgba(250, 204, 21, 0.38);
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(250, 204, 21, 0.15),
+      rgba(234, 179, 8, 0.07)
+    );
+
+  box-shadow:
+    0 0 30px rgba(234, 179, 8, 0.10);
+}
+
+/* =========================================================
+   SKILL POSITIONS
+========================================================= */
+
+.bubble-1 {
+  top: 55px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.bubble-2 {
+  top: 115px;
+  left: 20%;
+}
+
+.bubble-3 {
+  top: 110px;
+  right: 18%;
+}
+
+.bubble-4 {
+  top: 44%;
+  left: 7%;
+}
+
+.bubble-5 {
+  top: 46%;
+  right: 7%;
+}
+
+.bubble-6 {
+  bottom: 65px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.bubble-7 {
+  bottom: 105px;
+  left: 23%;
+}
+
+.bubble-8 {
+  bottom: 105px;
+  right: 22%;
+}
+
+.bubble-9 {
+  top: 42%;
+  left: 25%;
+}
+
+.bubble-10 {
+  top: 42%;
+  right: 25%;
+}
+
+.bubble-11 {
+  bottom: 30px;
+  left: 38%;
+}
+
+.bubble-12 {
+  bottom: 30px;
+  right: 38%;
+}
+
+/* =========================================================
+   FLOATING ANIMATIONS
+========================================================= */
+
+.bubble-1,
+.bubble-6 {
+  animation: floatOne 5s ease-in-out infinite;
+}
+
+.bubble-2,
+.bubble-7 {
+  animation: floatTwo 6s ease-in-out infinite;
+}
+
+.bubble-3,
+.bubble-8 {
+  animation: floatThree 5.5s ease-in-out infinite;
+}
+
+.bubble-4,
+.bubble-9 {
+  animation: floatFour 6.5s ease-in-out infinite;
+}
+
+.bubble-5,
+.bubble-10 {
+  animation: floatTwo 5.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes floatOne {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-12px);
+  }
+}
+
+@keyframes floatTwo {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes floatThree {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes floatFour {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes centerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  .skills-visual {
+    height: 600px;
+
+    transform: scale(0.9);
+
+    transform-origin: top center;
+
+    margin-bottom: -60px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .skills-section {
+    padding: 100px 0;
+  }
+
+  .skills-visual {
+    height: 560px;
+
+    transform: scale(0.68);
+
+    width: 145%;
+
+    margin-left: -22.5%;
+
+    margin-bottom: -150px;
+  }
+
+  .skill-bubble:hover {
+    transform: scale(1.14) translateY(-5px);
+  }
+
+  .bubble-1:hover,
+  .bubble-6:hover {
+    transform: translateX(-50%) scale(1.14) translateY(-5px);
+  }
+}
